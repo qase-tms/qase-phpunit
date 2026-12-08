@@ -8,7 +8,6 @@ use PHPUnit\Runner\Extension\Extension;
 use PHPUnit\Runner\Extension\Facade;
 use PHPUnit\Runner\Extension\ParameterCollection;
 use PHPUnit\TextUI\Configuration\Configuration;
-use Qase\PhpCommons\Loggers\Logger;
 use Qase\PhpCommons\Reporters\ReporterFactory;
 use Qase\PHPUnitReporter\Attributes\AttributeParser;
 use Qase\PHPUnitReporter\Attributes\AttributeReader;
@@ -17,10 +16,7 @@ final class QaseExtension implements Extension
 {
     public function bootstrap(Configuration $configuration, Facade $facade, ParameterCollection $parameters): void
     {
-        // createLogger() honours the logging settings; commons before 2.1.24 does not have it
-        $logger = method_exists(ReporterFactory::class, 'createLogger')
-            ? ReporterFactory::createLogger()
-            : new Logger();
+        $logger = ReporterFactory::createLogger();
         $coreReporter = ReporterFactory::create("phpunit/phpunit", "qase/phpunit-reporter");
         $attributeReader = new AttributeReader();
         $attributeParser = new AttributeParser($logger, $attributeReader);
