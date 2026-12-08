@@ -1,0 +1,19 @@
+composer.json
+  s_0b72fe96da5da2::t_1b1a830787925d 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d3b9c08f4680b420fe992650e7fe666ba8190da2",
+  "prompts": {},
+  "sessions": {
+    "s_0b72fe96da5da2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d01c0c8c-29d9-4aae-a4ce-d61168f4b1f9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
