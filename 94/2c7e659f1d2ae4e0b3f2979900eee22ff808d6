@@ -1,0 +1,69 @@
+src/Events/BeforeFirstTestMethodFailedSubscriber.php
+  s_0b72fe96da5da2::t_b7c471365e9112 1-29
+tests/QaseReporterTest.php
+  s_0b72fe96da5da2::t_ca8e0e050066cf 25-27,29-30
+  s_0b72fe96da5da2::t_6a3a5ff4c90fe0 1-15,17-24,28,31-163
+  s_0b72fe96da5da2::t_bfa74b415ab916 16
+docs/usage.md
+  s_0b72fe96da5da2::t_d3bb404c92a32a 290-298,301-302
+  s_0b72fe96da5da2::t_925bf7c5649ffb 57-58
+  s_0b72fe96da5da2::t_2db0231fcc9d2f 299-300
+  s_0b72fe96da5da2::t_a9d339a07361a2 486-489,491
+  s_0b72fe96da5da2::t_fb0ba9cbb362ae 231-243
+  s_0b72fe96da5da2::t_0a6e65f18f6dd6 316
+  s_0b72fe96da5da2::t_881d4e0f1d01c3 18,20
+  s_0b72fe96da5da2::t_cfc7f6178a0011 190-199
+example/phpunit-integration.xml
+  s_0b72fe96da5da2::t_2f0c4e07bec1a1 13-14
+composer.json
+  s_0b72fe96da5da2::t_ad6116f5a8973c 24
+.github/workflows/php.yml
+  s_0b72fe96da5da2::t_ae475f692bc186 37-94
+src/Events/BeforeFirstTestMethodErroredSubscriber.php
+  s_0b72fe96da5da2::t_b7c471365e9112 1-30
+src/Events/TestSuiteFinishedSubscriber.php
+  s_0b72fe96da5da2::t_b7c471365e9112 1-25
+expected/phpunit-examples.yaml
+  s_0b72fe96da5da2::t_1019a9edd8c524 5,8,267-296
+src/Events/TestSuiteSkippedSubscriber.php
+  s_0b72fe96da5da2::t_b7c471365e9112 1-21
+src/Events/TestSuiteStartedSubscriber.php
+  s_0b72fe96da5da2::t_b7c471365e9112 1-25
+src/QaseReporter.php
+  s_0b72fe96da5da2::t_e598779fb313df 7
+  s_0b72fe96da5da2::t_79e59c15c3a2b7 327-333,335-337
+  s_0b72fe96da5da2::t_154d0435fd5be7 25-26
+  s_0b72fe96da5da2::t_e30c872b89ef48 159-222
+src/QaseExtension.php
+  s_0b72fe96da5da2::t_0f5c17db1f8c09 50-54
+  s_0b72fe96da5da2::t_0d65eb2e1cc931 29-32
+example/BeforeClassSkippedTest.php
+  s_0b72fe96da5da2::t_2f0c4e07bec1a1 1-14,16-20
+  s_0b72fe96da5da2::t_46dd4d206d1d22 15
+tests/StatusDetectorTest.php
+  s_0b72fe96da5da2::t_922cfc1e73af42 74-75
+  s_0b72fe96da5da2::t_02020557da01c6 8
+README.md
+  s_0b72fe96da5da2::t_b1b82908a33e1c 149
+example/BeforeClassErrorTest.php
+  s_0b72fe96da5da2::t_46dd4d206d1d22 15,21
+  s_0b72fe96da5da2::t_2f0c4e07bec1a1 1-14,16-20,22-26
+composer.lock
+  s_0b72fe96da5da2::t_d6751bace2aff7 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "942c7e659f1d2ae4e0b3f2979900eee22ff808d6",
+  "prompts": {},
+  "sessions": {
+    "s_0b72fe96da5da2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d01c0c8c-29d9-4aae-a4ce-d61168f4b1f9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
