@@ -10,6 +10,8 @@
             <file>AttributeTest.php</file>
             <file>AttachmentTest.php</file>
             <file>CombinedTest.php</file>
+            <file>BeforeClassErrorTest.php</file>
+            <file>BeforeClassSkippedTest.php</file>
         </testsuite>
     </testsuites>
 </phpunit>

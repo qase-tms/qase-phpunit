@@ -146,5 +146,5 @@ If your workspace is on the EU cluster (you open Qase at `app-eu.qase.io`), set 
 We maintain the reporter on LTS versions of PHP.
 
 - php >= 8.1
-- phpunit >= 10
+- phpunit 10, 11, 12 or 13
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests;
 
 use PHPUnit\Event\Code\Throwable as PHPUnitThrowable;
+use PHPUnit\Event\Code\ThrowableBuilder;
 use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
@@ -70,12 +71,7 @@ class StatusDetectorTest extends TestCase
 
     private function createPHPUnitThrowable(string $className, string $message): PHPUnitThrowable
     {
-        return new PHPUnitThrowable(
-            $className,
-            $message,
-            $message,
-            'Stack trace here',
-            null
-        );
+        // The Throwable constructor differs between PHPUnit majors; the builder does not
+        return ThrowableBuilder::from(new $className($message));
     }
 }

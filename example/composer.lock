@@ -1208,16 +1208,16 @@
         },
         {
             "name": "qase/php-commons",
-            "version": "2.1.22",
+            "version": "2.1.24",
             "source": {
                 "type": "git",
                 "url": "https://github.com/qase-tms/qase-php-commons.git",
-                "reference": "55f23a617b20b51841edff3324f52704e94bc733"
+                "reference": "fdb6bafa14148012fd79b963a190d9ae8ccae516"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/qase-tms/qase-php-commons/zipball/55f23a617b20b51841edff3324f52704e94bc733",
-                "reference": "55f23a617b20b51841edff3324f52704e94bc733",
+                "url": "https://api.github.com/repos/qase-tms/qase-php-commons/zipball/fdb6bafa14148012fd79b963a190d9ae8ccae516",
+                "reference": "fdb6bafa14148012fd79b963a190d9ae8ccae516",
                 "shasum": ""
             },
             "require": {
@@ -1257,9 +1257,9 @@
             ],
             "support": {
                 "issues": "https://github.com/qase-tms/qase-php-commons/issues",
-                "source": "https://github.com/qase-tms/qase-php-commons/tree/v2.1.22"
+                "source": "https://github.com/qase-tms/qase-php-commons/tree/v2.1.24"
             },
-            "time": "2026-10-21T11:41:19+00:00"
+            "time": "2026-12-08T09:49:13+00:00"
         },
         {
             "name": "qase/phpunit-reporter",

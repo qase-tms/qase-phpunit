@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Qase\PHPUnitReporter;
 
+use PHPUnit\Event\Code\TestCollection;
 use PHPUnit\Event\Code\TestMethod;
 use Qase\PhpCommons\Interfaces\ReporterInterface;
 use Qase\PhpCommons\Models\Attachment;
@@ -21,6 +22,8 @@ class QaseReporter implements QaseReporterInterface
     private ?string $currentKey = null;
     private bool $runStarted = false;
     private array $reportedKeys = [];
+    /** @var array<string, list<TestMethod>> */
+    private array $classTests = [];
 
     private function __construct(AttributeParserInterface $attributeParser, ReporterInterface $reporter)
     {
@@ -153,6 +156,70 @@ class QaseReporter implements QaseReporterInterface
         $this->reportedKeys[$key] = true;
     }
 
+    public function registerTestClass(string $className, TestCollection $tests): void
+    {
+        $this->classTests[$className] = $this->testMethodsOf($tests);
+    }
+
+    public function forgetTestClass(string $className): void
+    {
+        unset($this->classTests[$className]);
+    }
+
+    /**
+     * PHPUnit runs none of the class's tests once a before-class hook breaks,
+     * so without this the whole class would be missing from the report.
+     */
+    public function failTestClass(string $className, string $hookName, string $status, string $message, string $stackTrace): void
+    {
+        $this->reportUnrunTests(
+            $this->classTests[$className] ?? [],
+            $status,
+            sprintf('%s() failed: %s', $hookName, $message),
+            $stackTrace,
+        );
+
+        $this->forgetTestClass($className);
+    }
+
+    public function skipTests(TestCollection $tests, string $message): void
+    {
+        $this->reportUnrunTests($this->testMethodsOf($tests), 'skipped', $message, null);
+    }
+
+    /**
+     * @param list<TestMethod> $tests
+     */
+    private function reportUnrunTests(array $tests, string $status, string $message, ?string $stackTrace): void
+    {
+        foreach ($tests as $test) {
+            if (isset($this->reportedKeys[$this->getTestKey($test)])) {
+                continue;
+            }
+
+            $this->updateStatus($test, $status, $message, $stackTrace);
+            $this->completeTest($test);
+        }
+
+        $this->currentKey = null;
+    }
+
+    /**
+     * @return list<TestMethod>
+     */
+    private function testMethodsOf(TestCollection $tests): array
+    {
+        $methods = [];
+
+        foreach ($tests as $test) {
+            if ($test instanceof TestMethod) {
+                $methods[] = $test;
+            }
+        }
+
+        return $methods;
+    }
+
     /**
      * Build a stable, deterministic key for a test invocation.
      *
@@ -257,10 +324,17 @@ class QaseReporter implements QaseReporterInterface
 
         if (is_object($input)) {
             $data = (array)$input;
+            $content = $data['content'] ?? null;
+
+            // A broken attachment must never fail the user's test
+            if (!is_scalar($content)) {
+                return;
+            }
+
             $this->testResults[$this->currentKey]->attachments[] = Attachment::createContentAttachment(
-                $data['title'] ?? 'attachment',
-                $data['content'] ?? null,
-                $data['mime'] ?? null
+                (string)($data['title'] ?? 'attachment'),
+                (string)$content,
+                isset($data['mime']) ? (string)$data['mime'] : null
             );
         }
     }

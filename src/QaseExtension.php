@@ -8,7 +8,6 @@ use PHPUnit\Runner\Extension\Extension;
 use PHPUnit\Runner\Extension\Facade;
 use PHPUnit\Runner\Extension\ParameterCollection;
 use PHPUnit\TextUI\Configuration\Configuration;
-use Qase\PhpCommons\Loggers\Logger;
 use Qase\PhpCommons\Reporters\ReporterFactory;
 use Qase\PHPUnitReporter\Attributes\AttributeParser;
 use Qase\PHPUnitReporter\Attributes\AttributeReader;
@@ -17,7 +16,7 @@ final class QaseExtension implements Extension
 {
     public function bootstrap(Configuration $configuration, Facade $facade, ParameterCollection $parameters): void
     {
-        $logger = new Logger();
+        $logger = ReporterFactory::createLogger();
         $coreReporter = ReporterFactory::create("phpunit/phpunit", "qase/phpunit-reporter");
         $attributeReader = new AttributeReader();
         $attributeParser = new AttributeParser($logger, $attributeReader);
@@ -26,6 +25,10 @@ final class QaseExtension implements Extension
         
         $subscribers = [
             new Events\TestRunnerStartedSubscriber($reporter),
+            new Events\TestSuiteStartedSubscriber($reporter),
+            new Events\TestSuiteFinishedSubscriber($reporter),
+            new Events\TestSuiteSkippedSubscriber($reporter),
+            new Events\BeforeFirstTestMethodErroredSubscriber($reporter),
             new Events\TestPreparedSubscriber($reporter),
             new Events\TestPassedSubscriber($reporter),
             new Events\TestFailedSubscriber($reporter),
@@ -41,6 +44,11 @@ final class QaseExtension implements Extension
         // PreparationErrored is available in PHPUnit 11.4+/12+
         if (interface_exists(\PHPUnit\Event\Test\PreparationErroredSubscriber::class)) {
             $subscribers[] = new Events\TestPreparationErroredSubscriber($reporter);
+        }
+
+        // PHPUnit 12+ reports an assertion failure in setUpBeforeClass() as a separate event
+        if (interface_exists(\PHPUnit\Event\Test\BeforeFirstTestMethodFailedSubscriber::class)) {
+            $subscribers[] = new Events\BeforeFirstTestMethodFailedSubscriber($reporter);
         }
 
         $facade->registerSubscribers(...$subscribers);

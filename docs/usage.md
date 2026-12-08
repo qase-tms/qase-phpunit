@@ -15,7 +15,9 @@ This guide covers all available annotations and methods for using the Qase PHPUn
   - [Data provider arguments](#data-provider-arguments)
 - [Methods](#methods)
   - [Qase::comment()](#qasecomment)
+  - [Qase::title()](#qasetitle)
   - [Qase::attach()](#qaseattach)
+- [Tests that do not run](#tests-that-do-not-run)
 - [Examples](#examples)
 - [Configuration](#configuration)
 - [Running Tests](#running-tests)
@@ -52,7 +54,8 @@ public function testMultipleScenarios(): void
 }
 ```
 
-**Note:** All IDs must be integers. Non-integer values will be filtered out.
+**Note:** All IDs must be integers. A non-integer value throws an `InvalidArgumentException`, and the test is not
+reported to Qase.
 
 ### Title
 
@@ -184,8 +187,16 @@ public function testUserLogin(): void
 
 ### Data provider arguments
 
-Every argument of a data set also becomes a parameter. A named data set key is the parameter name, and a positional
-argument becomes `param0`, `param1`, and so on. The reporter turns each value into a string:
+The arguments of a data set become parameters when the test takes its data from `#[DataProvider('method')]` and
+`method` is a public static method of the same test class. Data from `#[DataProviderExternal]`, `#[TestWith]`,
+`#[TestWithJson]` or a `@dataProvider` docblock is not turned into parameters.
+
+Parameter names come from the keys inside a data set: `'chrome' => ['browser' => 'chrome']` gives the parameter
+`browser`. A positional argument becomes `param0`, `param1`, and so on. The key of the data set itself (`'chrome'`
+above) is not a parameter name. A positional data set made of name/value pairs, such as `['browser', 'chrome']`, is read
+as `browser = chrome` when every name is a string of at least three letters, digits or underscores.
+
+The reporter turns each value into a string:
 
 - a scalar stays as it is; `false` becomes `false` and a blank string becomes `empty`, because Qase rejects an empty value;
 - an array becomes JSON;
@@ -214,6 +225,19 @@ public function testUserLogin(): void
     // Test implementation
     
     Qase::comment("User login test completed successfully");
+}
+```
+
+### Qase::title()
+
+Sets the title of the current test at runtime. It replaces the method name and the `#[Title]` attribute.
+
+```php
+public function testCheckout(): void
+{
+    Qase::title('Checkout with a saved card');
+
+    // Test implementation
 }
 ```
 
@@ -263,6 +287,19 @@ public function testWithContent(): void
 }
 ```
 
+`content` is required. An object without `content`, or with a non-scalar `content`, is ignored. `title` defaults to
+`attachment`.
+
+## Tests that do not run
+
+PHPUnit runs none of the tests of a class when its `setUpBeforeClass()` method or `#[BeforeClass]` hook fails or marks
+the class skipped. The reporter still sends every test of that class:
+
+- a failed hook reports each test as `failed` (assertion) or `invalid` (any other error), with the message
+  `<hook method>() failed: <error>` (for example `setUpBeforeClass() failed: Connection refused`) and the hook's
+  stack trace;
+- a hook that calls `markTestSkipped()` reports each test as `skipped` with the skip message.
+
 ## Examples
 
 ### Complete Example
@@ -276,6 +313,7 @@ use PHPUnit\Framework\TestCase;
 use Qase\PHPUnitReporter\Attributes\Field;
 use Qase\PHPUnitReporter\Attributes\Parameter;
 use Qase\PHPUnitReporter\Attributes\QaseId;
+use Qase\PHPUnitReporter\Attributes\QaseIds;
 use Qase\PHPUnitReporter\Attributes\Suite;
 use Qase\PHPUnitReporter\Attributes\Tags;
 use Qase\PHPUnitReporter\Attributes\Title;
@@ -445,7 +483,12 @@ public function testWithEvidence(): void
 ### 6. Combine Annotations Effectively
 
 ```php
+use Qase\PHPUnitReporter\Attributes\Field;
+use Qase\PHPUnitReporter\Attributes\Parameter;
+use Qase\PHPUnitReporter\Attributes\QaseId;
+use Qase\PHPUnitReporter\Attributes\Suite;
 use Qase\PHPUnitReporter\Attributes\Tags;
+use Qase\PHPUnitReporter\Attributes\Title;
 
 #[
     QaseId(123),
