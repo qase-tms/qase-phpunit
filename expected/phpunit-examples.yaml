@@ -2,10 +2,10 @@ run:
   stats:
     passed: 20
     failed: 1
-    skipped: 1
+    skipped: 2
     broken: 0
     muted: 0
-    total: 22
+    total: 25
 results:
 - title: Test simple data provider
   signature: 21::dataprovidertest::{"param0":"value1"}::0
@@ -263,4 +263,34 @@ results:
     suite:
       data:
       - title: DataProviderTest
+        public_id: null
+- title: testFirst
+  signature: 50::beforeclasserrortest
+  testops_ids:
+  - 50
+  status: invalid
+  relations:
+    suite:
+      data:
+      - title: BeforeClassErrorTest
+        public_id: null
+- title: testSecond
+  signature: 51::beforeclasserrortest
+  testops_ids:
+  - 51
+  status: invalid
+  relations:
+    suite:
+      data:
+      - title: BeforeClassErrorTest
+        public_id: null
+- title: testGuarded
+  signature: 52::beforeclassskippedtest
+  testops_ids:
+  - 52
+  status: skipped
+  relations:
+    suite:
+      data:
+      - title: BeforeClassSkippedTest
         public_id: null

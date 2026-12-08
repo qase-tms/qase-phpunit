@@ -34,6 +34,64 @@ jobs:
       - name: Run tests
         run: vendor/bin/phpunit
 
+  phpunit-compat:
+    runs-on: ubuntu-latest
+    needs: build
+
+    # composer.lock pins PHPUnit 10, so newer majors are installed on the fly
+    strategy:
+      matrix:
+        include:
+          - phpunit: '11'
+            php-version: '8.2'
+          - phpunit: '12'
+            php-version: '8.3'
+          - phpunit: '13'
+            php-version: '8.4'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: mbstring, intl
+          tools: composer:v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PHPUnit ${{ matrix.phpunit }}
+        run: |
+          composer config platform.php "$(php -r 'echo PHP_VERSION;')"
+          composer update --prefer-dist --no-progress -W "phpunit/phpunit:^${{ matrix.phpunit }}"
+
+      - name: Run tests
+        run: vendor/bin/phpunit
+
+      - name: Install reporters-validator
+        run: pip install git+https://github.com/qase-tms/reporters-validator.git
+
+      - name: Download report schemas
+        run: git clone --depth 1 https://github.com/qase-tms/specs.git /tmp/specs
+
+      - name: Run example tests in report mode
+        run: |
+          QASE_MODE=report \
+          QASE_REPORT_CONNECTION_PATH=${{ github.workspace }}/build/report \
+          vendor/bin/phpunit -c example/phpunit-integration.xml || true
+
+      - name: Validate PHPUnit reporter
+        run: |
+          reporters-validator validate \
+            --report-dir ${{ github.workspace }}/build/report \
+            --expected expected/phpunit-examples.yaml \
+            --schema-dir /tmp/specs/report/schemas
+
   integration-test:
     runs-on: ubuntu-latest
     needs: build
