@@ -17,7 +17,10 @@ final class QaseExtension implements Extension
 {
     public function bootstrap(Configuration $configuration, Facade $facade, ParameterCollection $parameters): void
     {
-        $logger = new Logger();
+        // createLogger() honours the logging settings; commons before 2.1.24 does not have it
+        $logger = method_exists(ReporterFactory::class, 'createLogger')
+            ? ReporterFactory::createLogger()
+            : new Logger();
         $coreReporter = ReporterFactory::create("phpunit/phpunit", "qase/phpunit-reporter");
         $attributeReader = new AttributeReader();
         $attributeParser = new AttributeParser($logger, $attributeReader);
