@@ -13,12 +13,12 @@ use Qase\PHPUnitReporter\StatusDetector;
 final class TestMarkedIncompleteSubscriber implements MarkedIncompleteSubscriber
 {
     private QaseReporterInterface $reporter;
+    private bool $incompleteAsSkipped;
 
-    public function __construct(
-        QaseReporterInterface $reporter
-    )
+    public function __construct(QaseReporterInterface $reporter, bool $incompleteAsSkipped = false)
     {
         $this->reporter = $reporter;
+        $this->incompleteAsSkipped = $incompleteAsSkipped;
     }
 
     public function notify(MarkedIncomplete $event): void
@@ -30,7 +30,7 @@ final class TestMarkedIncompleteSubscriber implements MarkedIncompleteSubscriber
         }
 
         $throwable = $event->throwable();
-        $status = StatusDetector::getStatusForFailure($throwable);
+        $status = $this->incompleteAsSkipped ? 'skipped' : StatusDetector::getStatusForFailure($throwable);
 
         $this->reporter->updateStatus($test, $status, $throwable->message(), $throwable->asString());
     }

@@ -18,6 +18,7 @@ This guide covers all available annotations and methods for using the Qase PHPUn
   - [Qase::title()](#qasetitle)
   - [Qase::attach()](#qaseattach)
 - [Tests that do not run](#tests-that-do-not-run)
+- [Groups and incomplete tests](#groups-and-incomplete-tests)
 - [Examples](#examples)
 - [Configuration](#configuration)
 - [Running Tests](#running-tests)
@@ -299,6 +300,26 @@ the class skipped. The reporter still sends every test of that class:
   `<hook method>() failed: <error>` (for example `setUpBeforeClass() failed: Connection refused`) and the hook's
   stack trace;
 - a hook that calls `markTestSkipped()` reports each test as `skipped` with the skip message.
+
+## Groups and incomplete tests
+
+Two options, both off by default, change how PHPUnit's own metadata is reported (see the
+[configuration reference](https://github.com/qase-tms/qase-php-commons/blob/main/README.md#framework-options)):
+
+- `framework.tagsFromGroups` (`QASE_FRAMEWORK_TAGS_FROM_GROUPS=true`): the `#[Group]` and `#[Ticket]` values of the
+  test method and its class (and `@group` before PHPUnit 12) are sent as Qase tags, merged with `#[Tags]` without
+  duplicates;
+- `framework.incompleteAsSkipped` (`QASE_FRAMEWORK_INCOMPLETE_AS_SKIPPED=true`): a test that calls
+  `markTestIncomplete()` is reported as `skipped` instead of `failed`.
+
+```php
+#[Group('api')]
+class ApiTest extends TestCase
+{
+    #[Group('smoke'), Tags('critical')]
+    public function testHealth(): void {} // tags: critical, smoke, api
+}
+```
 
 ## Examples
 
