@@ -1,0 +1,35 @@
+src/QaseExtension.php
+  s_0b72fe96da5da2::t_3a92e47684bb59 19,23,38
+tests/AttributeParserTest.php
+  s_0b72fe96da5da2::t_c9378079ca7276 60-90
+src/Events/TestMarkedIncompleteSubscriber.php
+  s_0b72fe96da5da2::t_3a92e47684bb59 16,18,21,33
+tests/TestMarkedIncompleteSubscriberTest.php
+  s_0b72fe96da5da2::t_c9378079ca7276 1-65
+composer.json
+  s_0b72fe96da5da2::t_efd9bc7c90ebba 25,37
+src/Attributes/AttributeParser.php
+  s_0b72fe96da5da2::t_3a92e47684bb59 6,17,19,23,37-43,50-59
+  s_0b72fe96da5da2::t_52d0b5c3a08026 60-61
+tests/GroupsFixture.php
+  s_0b72fe96da5da2::t_c9378079ca7276 1-22
+docs/usage.md
+  s_0b72fe96da5da2::t_60f4f0ec3c2662 21,304-322
+  s_0b72fe96da5da2::t_a92adabd11f1fa 323
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a9a3f2bf0eb4f0607dcc293c2f871dcbc6c25dc0",
+  "prompts": {},
+  "sessions": {
+    "s_0b72fe96da5da2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d01c0c8c-29d9-4aae-a4ce-d61168f4b1f9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
