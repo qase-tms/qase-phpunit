@@ -3,6 +3,7 @@
 namespace Qase\PHPUnitReporter\Attributes;
 
 
+use PHPUnit\Metadata\Api\Groups;
 use Qase\PhpCommons\Interfaces\LoggerInterface;
 use Qase\PHPUnitReporter\Models\Metadata;
 use ReflectionClass;
@@ -13,12 +14,13 @@ class AttributeParser implements AttributeParserInterface
 {
     private AttributeReaderInterface $reader;
     private LoggerInterface $logger;
+    private bool $tagsFromGroups;
 
-    public function __construct(LoggerInterface $logger, AttributeReaderInterface $reader)
+    public function __construct(LoggerInterface $logger, AttributeReaderInterface $reader, bool $tagsFromGroups = false)
     {
-
         $this->reader = $reader;
         $this->logger = $logger;
+        $this->tagsFromGroups = $tagsFromGroups;
     }
 
     public function parseAttribute(string $className, string $methodName): Metadata
@@ -32,11 +34,29 @@ class AttributeParser implements AttributeParserInterface
                 ...$this->reader->getMethodAnnotations($methodRef)
             ];
 
-            return $this->getMetadataFromAnnotations($annotations);
+            $metadata = $this->getMetadataFromAnnotations($annotations);
+
+            if ($this->tagsFromGroups) {
+                $metadata->tags = array_values(array_unique([...$metadata->tags, ...$this->groupsOf($className, $methodName)]));
+            }
+
+            return $metadata;
         } catch (ReflectionException $e) {
             $this->logger->error("Annotations not loaded: {$e->getMessage()}");
             return new Metadata();
         }
+    }
+
+    /**
+     * @return string[]
+     */
+    private function groupsOf(string $className, string $methodName): array
+    {
+        // Without virtual groups PHPUnit still answers `default` for a test that has none
+        return array_values(array_filter(
+            (new Groups())->groups($className, $methodName, false),
+            static fn(string $group): bool => $group !== 'default' && !str_starts_with($group, '__phpunit_'),
+        ));
     }
 
     /**

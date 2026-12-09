@@ -16,10 +16,11 @@ final class QaseExtension implements Extension
 {
     public function bootstrap(Configuration $configuration, Facade $facade, ParameterCollection $parameters): void
     {
+        $framework = ReporterFactory::loadConfig()->framework;
         $logger = ReporterFactory::createLogger();
         $coreReporter = ReporterFactory::create("phpunit/phpunit", "qase/phpunit-reporter");
         $attributeReader = new AttributeReader();
-        $attributeParser = new AttributeParser($logger, $attributeReader);
+        $attributeParser = new AttributeParser($logger, $attributeReader, $framework->getTagsFromGroups());
 
         $reporter = QaseReporter::getInstance($attributeParser, $coreReporter);
         
@@ -34,7 +35,7 @@ final class QaseExtension implements Extension
             new Events\TestFailedSubscriber($reporter),
             new Events\TestErroredSubscriber($reporter),
             new Events\TestSkippedSubscriber($reporter),
-            new Events\TestMarkedIncompleteSubscriber($reporter),
+            new Events\TestMarkedIncompleteSubscriber($reporter, $framework->getIncompleteAsSkipped()),
             new Events\TestConsideredRiskySubscriber($reporter),
             new Events\TestWarningTriggeredSubscriber($reporter),
             new Events\TestFinishedSubscriber($reporter),
